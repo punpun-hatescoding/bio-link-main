@@ -1,11 +1,11 @@
 :root {
     /* Shared with the main portfolio so both sites feel like one world */
     --card-cream: rgb(253, 239, 214);
-    --header-teal: rgb(54, 200, 178);
     --pattern-bg-color: #4a2521;
     --pattern-dot-color: #46a19f;
     --dark-red: #660000;
     --dark-green: #0a390a;
+    --sage: #789e75; /* button shadows */
     --pink: rgb(255, 128, 159);
     --pink-text: rgb(199, 21, 91); /* readable pink for text on cream */
     --yellowgreen: rgb(180, 255, 128);
@@ -38,22 +38,7 @@ body {
     flex-direction: column;
 }
 
-/* ---------- Slim teal header: just the cat ---------- */
-.site-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 3.8rem;
-    background-color: var(--header-teal);
-}
-
-.site-header .logo {
-    height: 2.9rem;
-    width: auto;
-}
-
-/* ---------- Stage: holds the card and the gingham buttons ---------- */
+/* ---------- Stage: holds the card ---------- */
 .stage {
     position: relative;
     flex: 1;
@@ -64,38 +49,22 @@ body {
     overflow: hidden;
 }
 
-.deco-btn {
-    position: absolute;
-    width: 110px;
-    height: auto;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.deco-red {
-    top: 0.4rem;
-    left: max(6px, calc(50% - 255px));
-    transform: rotate(-12deg);
-}
-
-.deco-green {
-    bottom: 0.8rem;
-    right: max(6px, calc(50% - 245px));
-    width: 95px;
-    transform: rotate(10deg);
-}
-
 /* ---------- The card: a retro window ---------- */
-.bio-container {
+.card-wrap {
     position: relative;
     z-index: 1;
     width: 100%;
     max-width: 420px;
+    animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.bio-container {
+    position: relative;
+    width: 100%;
     background-color: var(--card-cream);
     border-radius: 15px;
     overflow: hidden;
     box-shadow: 8px 8px 0px rgba(92, 23, 23, 0.35);
-    animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 @keyframes bounceIn {
@@ -106,7 +75,7 @@ body {
 .window-header {
     padding: 6px 14px;
     background-color: var(--pink);
-    color: whitesmoke;
+    color: var(--dark-red);
     font-size: 1.3rem;
     border-bottom: 5px solid var(--dark-red);
     user-select: none;
@@ -116,29 +85,24 @@ body {
     padding: 1.5rem;
 }
 
-/* ---------- 1. Who: avatar, name, what I do ---------- */
+/* ---------- 1. Who: one centred stack (avatar, name, role, what I do) ---------- */
 .profile {
+    --logo-w: 112px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 16px;
+    text-align: center;
+    gap: 12px;
+    padding-top: 2px;
 }
 
-.pixel-frame {
-    flex-shrink: 0;
-    width: 96px;
-    height: 96px;
-    padding: 6px;
-    background: #fff;
-    border: 2px solid var(--frame-green);
-    border-radius: 20px;
-}
-
-.pixel-frame img {
+/* The logo file has transparent space around the cat; pull it in so the spacing is measured from the cat itself */
+.profile-logo {
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 14px;
+    width: var(--logo-w);
+    height: auto;
+    margin-top: calc(var(--logo-w) * -0.107);
+    margin-bottom: calc(var(--logo-w) * -0.127);
 }
 
 .profile-text h1 {
@@ -146,20 +110,21 @@ body {
     font-size: 2.4rem;
     line-height: 1;
     color: var(--dark-green);
-    margin-bottom: 6px;
 }
 
 .role {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     font-weight: bold;
     color: var(--dark-red);
     letter-spacing: 0.5px;
+    margin-top: 1px;
 }
 
 .role-sub {
+    margin-top: 2px;
     font-size: 1.15rem;
-    line-height: 1.15;
     color: var(--pink-text);
+    text-wrap: balance;
 }
 
 /* ---------- 2. Where to go: four equal buttons ---------- */
@@ -167,7 +132,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    margin-top: 22px;
+    margin-top: 20px;
 }
 
 .project-btn {
@@ -184,7 +149,7 @@ body {
 
     border: 3px solid var(--dark-red);
     border-radius: 8px;
-    box-shadow: 5px 5px 0px var(--pink);
+    box-shadow: 5px 5px 0px var(--sage);
     transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
 }
 
@@ -210,7 +175,7 @@ body {
     background-color: var(--yellowgreen);
     color: var(--text-main);
     transform: translate(2px, 2px);
-    box-shadow: 3px 3px 0px var(--dark-red);
+    box-shadow: 3px 3px 0px var(--sage);
     outline: none;
 }
 
@@ -224,13 +189,29 @@ body {
     box-shadow: 0 0 0 transparent;
 }
 
-/* Same size as the others; only the pink fill marks the portfolio as the main one */
+/* Same look and size as the others; a star sticker marks the portfolio as the main one */
 .project-btn--main {
-    background-color: var(--pink);
+    position: relative;
 }
 
-.project-btn--main .desc {
-    opacity: 0.85;
+.sticker {
+    position: absolute;
+    top: -20px;
+    right: -12px;
+    width: 42px;
+    height: 42px;
+    fill: #ffd84d;
+    stroke: var(--dark-red);
+    stroke-width: 1.3;
+    stroke-linejoin: round;
+    pointer-events: none;
+    animation: twinkle 1.8s ease-in-out infinite;
+}
+
+/* 4-point sparkle that blinks */
+@keyframes twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(0.55) rotate(20deg); opacity: 0.45; }
 }
 
 /* ---------- 3. Everything else: one tidy grid of small links ---------- */
@@ -244,39 +225,63 @@ body {
 }
 
 .pill {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 42px;
+    min-height: 34px;
     text-decoration: none;
-    font-size: 1.3rem;
+    font-size: 1.1rem;
     color: var(--dark-red);
-    background-color: var(--peach);
-    border: 2px solid var(--dark-red);
+    background-color: transparent;
+    border: 2px solid rgba(102, 0, 0, 0.4);
     border-radius: 8px;
-    transition: transform 0.1s ease, background-color 0.1s ease;
+    transition: transform 0.1s ease, background-color 0.1s ease, border-color 0.1s ease;
+}
+
+/* Keep a 44px-tall tap area even though the button looks smaller */
+.pill::after {
+    content: "";
+    position: absolute;
+    inset: -5px 0;
 }
 
 .pill:hover,
 .pill:focus-visible {
     background-color: var(--yellowgreen);
+    border-color: var(--dark-red);
     transform: translateY(-2px);
     outline: none;
 }
 
+/* Clear keyboard focus ring for everything clickable */
+.project-btn:focus-visible,
+.pill:focus-visible {
+    outline: 3px solid var(--dark-red);
+    outline-offset: 3px;
+}
+
 /* ---------- Small phones ---------- */
 @media (max-width: 420px) {
-    .stage { padding: 2rem 14px 3.5rem; }
+    .stage { padding: 2rem 14px 3rem; }
     .card-body { padding: 1.1rem; }
-    .pixel-frame { width: 84px; height: 84px; }
-    .profile-text h1 { font-size: 2rem; }
-    .role { font-size: 1.2rem; }
-    .role-sub { font-size: 1.05rem; }
-    .deco-btn { width: 80px; }
-    .deco-green { width: 70px; }
+    .profile { --logo-w: 100px; }
+    .profile-text h1 { font-size: 2.1rem; }
+    .role { font-size: 1.3rem; }
+    .role-sub { font-size: 1.1rem; }
+}
+
+/* Very small phones (320px): keep all four buttons the same height and the name on one line */
+@media (max-width: 360px) {
+    .stage { padding-left: 10px; padding-right: 10px; }
+    .card-body { padding: 1rem; }
+    .profile-text h1 { font-size: 1.8rem; }
+    .project-btn { padding: 10px 12px; }
+    .project-btn .title { font-size: 1.35rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .bio-container { animation: none; }
+    .card-wrap { animation: none; }
     .project-btn, .project-btn .arrow, .pill { transition: none; }
+    .sticker { animation: none; }
 }
