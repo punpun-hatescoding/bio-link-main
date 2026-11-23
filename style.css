@@ -1,0 +1,282 @@
+:root {
+    /* Shared with the main portfolio so both sites feel like one world */
+    --card-cream: rgb(253, 239, 214);
+    --header-teal: rgb(54, 200, 178);
+    --pattern-bg-color: #4a2521;
+    --pattern-dot-color: #46a19f;
+    --dark-red: #660000;
+    --dark-green: #0a390a;
+    --pink: rgb(255, 128, 159);
+    --pink-text: rgb(199, 21, 91); /* readable pink for text on cream */
+    --yellowgreen: rgb(180, 255, 128);
+    --peach: #ffe4c4;
+    --frame-green: #459f3791;
+    --text-main: #333;
+
+    --font-pixel: "VT323", monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-pixel);
+    min-height: 100vh;
+    color: var(--text-main);
+
+    background-color: var(--pattern-bg-color);
+    background-image:
+      radial-gradient(circle, var(--pattern-dot-color) 1.5px, transparent 2px),
+      radial-gradient(circle, var(--pattern-dot-color) 1.5px, transparent 2px);
+    background-size: 30px 30px;
+    background-position: 15px 15px, 0 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* ---------- Slim teal header: just the cat ---------- */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 3.8rem;
+    background-color: var(--header-teal);
+}
+
+.site-header .logo {
+    height: 2.9rem;
+    width: auto;
+}
+
+/* ---------- Stage: holds the card and the gingham buttons ---------- */
+.stage {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2.5rem 20px 4rem;
+    overflow: hidden;
+}
+
+.deco-btn {
+    position: absolute;
+    width: 110px;
+    height: auto;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.deco-red {
+    top: 0.4rem;
+    left: max(6px, calc(50% - 255px));
+    transform: rotate(-12deg);
+}
+
+.deco-green {
+    bottom: 0.8rem;
+    right: max(6px, calc(50% - 245px));
+    width: 95px;
+    transform: rotate(10deg);
+}
+
+/* ---------- The card: a retro window ---------- */
+.bio-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--card-cream);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 8px 8px 0px rgba(92, 23, 23, 0.35);
+    animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.window-header {
+    padding: 6px 14px;
+    background-color: var(--pink);
+    color: whitesmoke;
+    font-size: 1.3rem;
+    border-bottom: 5px solid var(--dark-red);
+    user-select: none;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* ---------- 1. Who: avatar, name, what I do ---------- */
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pixel-frame {
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    padding: 6px;
+    background: #fff;
+    border: 2px solid var(--frame-green);
+    border-radius: 20px;
+}
+
+.pixel-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.profile-text h1 {
+    font-weight: 400;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--dark-green);
+    margin-bottom: 6px;
+}
+
+.role {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--dark-red);
+    letter-spacing: 0.5px;
+}
+
+.role-sub {
+    font-size: 1.15rem;
+    line-height: 1.15;
+    color: var(--pink-text);
+}
+
+/* ---------- 2. Where to go: four equal buttons ---------- */
+.projects {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.project-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-decoration: none;
+
+    background-color: var(--peach);
+    color: var(--dark-red);
+    min-height: 72px;
+    padding: 10px 16px;
+
+    border: 3px solid var(--dark-red);
+    border-radius: 8px;
+    box-shadow: 5px 5px 0px var(--pink);
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+
+.project-btn .title {
+    display: block;
+    font-size: 1.6rem;
+    line-height: 1.1;
+}
+
+.project-btn .desc {
+    display: block;
+    font-size: 1.15rem;
+    opacity: 0.75;
+}
+
+.project-btn .arrow {
+    font-size: 1.3rem;
+    transition: transform 0.1s ease;
+}
+
+.project-btn:hover,
+.project-btn:focus-visible {
+    background-color: var(--yellowgreen);
+    color: var(--text-main);
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0px var(--dark-red);
+    outline: none;
+}
+
+.project-btn:hover .arrow,
+.project-btn:focus-visible .arrow {
+    transform: translateX(4px);
+}
+
+.project-btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 transparent;
+}
+
+/* Same size as the others; only the pink fill marks the portfolio as the main one */
+.project-btn--main {
+    background-color: var(--pink);
+}
+
+.project-btn--main .desc {
+    opacity: 0.85;
+}
+
+/* ---------- 3. Everything else: one tidy grid of small links ---------- */
+.pills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 3px dashed #ffcaca;
+}
+
+.pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    text-decoration: none;
+    font-size: 1.3rem;
+    color: var(--dark-red);
+    background-color: var(--peach);
+    border: 2px solid var(--dark-red);
+    border-radius: 8px;
+    transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.pill:hover,
+.pill:focus-visible {
+    background-color: var(--yellowgreen);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 420px) {
+    .stage { padding: 2rem 14px 3.5rem; }
+    .card-body { padding: 1.1rem; }
+    .pixel-frame { width: 84px; height: 84px; }
+    .profile-text h1 { font-size: 2rem; }
+    .role { font-size: 1.2rem; }
+    .role-sub { font-size: 1.05rem; }
+    .deco-btn { width: 80px; }
+    .deco-green { width: 70px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bio-container { animation: none; }
+    .project-btn, .project-btn .arrow, .pill { transition: none; }
+}
